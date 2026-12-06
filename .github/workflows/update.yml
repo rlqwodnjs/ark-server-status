@@ -28,10 +28,11 @@ jobs:
       - name: 서버 인원 조회
         run: python update_server.py
 
-      - name: 결과 GitHub에 저장
+           - name: 결과 GitHub에 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add 서버현황.txt
           git diff --cached --quiet || git commit -m "Update ARK server status"
-          git push
+          git pull --rebase origin main
+          git push origin main
