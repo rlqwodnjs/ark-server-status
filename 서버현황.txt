@@ -1,34 +1,34 @@
 ARK 공식서버 Nowipe 5X 현황
-조회 시간: 2026-12-07 01:42:46
+조회 시간: 2026-12-07 01:49:25
 ========================================
 
 [The Island]
 상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41889612/player-count-history?start=2026-12-05T16%3A42%3A46.561Z&stop=2026-12-06T16%3A42%3A46.561Z&resolution=30
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41889612/player-count-history?start=2026-12-05T16%3A49%3A25.740Z&stop=2026-12-06T16%3A49%3A25.740Z&resolution=30
 
 [Aberration]
 상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42069530/player-count-history?start=2026-12-05T16%3A42%3A46.707Z&stop=2026-12-06T16%3A42%3A46.707Z&resolution=30
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42069530/player-count-history?start=2026-12-05T16%3A49%3A25.893Z&stop=2026-12-06T16%3A49%3A25.893Z&resolution=30
 
 [Ragnarok]
 상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41897104/player-count-history?start=2026-12-05T16%3A42%3A46.770Z&stop=2026-12-06T16%3A42%3A46.770Z&resolution=30
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41897104/player-count-history?start=2026-12-05T16%3A49%3A25.957Z&stop=2026-12-06T16%3A49%3A25.957Z&resolution=30
 
 [The Center]
 상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41970261/player-count-history?start=2026-12-05T16%3A42%3A46.843Z&stop=2026-12-06T16%3A42%3A46.843Z&resolution=30
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41970261/player-count-history?start=2026-12-05T16%3A49%3A26.052Z&stop=2026-12-06T16%3A49%3A26.052Z&resolution=30
 
 [Valguero]
 상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41992951/player-count-history?start=2026-12-05T16%3A42%3A46.903Z&stop=2026-12-06T16%3A42%3A46.903Z&resolution=30
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41992951/player-count-history?start=2026-12-05T16%3A49%3A26.119Z&stop=2026-12-06T16%3A49%3A26.119Z&resolution=30
 
 [Extinction]
 상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41995246/player-count-history?start=2026-12-05T16%3A42%3A46.978Z&stop=2026-12-06T16%3A42%3A46.978Z&resolution=30
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41995246/player-count-history?start=2026-12-05T16%3A49%3A26.211Z&stop=2026-12-06T16%3A49%3A26.211Z&resolution=30
 
 [Scorched Earth]
 상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42311011/player-count-history?start=2026-12-05T16%3A42%3A47.078Z&stop=2026-12-06T16%3A42%3A47.078Z&resolution=30
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42311011/player-count-history?start=2026-12-05T16%3A49%3A26.285Z&stop=2026-12-06T16%3A49%3A26.285Z&resolution=30
 
 ========================================
 전체 기록 인원: 0명
