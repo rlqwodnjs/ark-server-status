@@ -1,3 +1,4 @@
+
 name: ARK Server Auto Update
 
 on:
@@ -22,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: 필요한 프로그램 설치
-        run: pip install python-a2s
+        run: pip install requests
 
       - name: 서버 인원 조회
         run: python update_server.py
