@@ -1,45 +1,63 @@
-import a2s
+
+import requests
 from datetime import datetime, timezone, timedelta
 
-IP = "49.173.212.227"
+SERVERS = {
+    "The Island": "41889612",
+    "Aberration": "42069530",
+    "Ragnarok": "41897104",
+    "The Center": "41970261",
+    "Valguero": "41992951",
+    "Extinction": "41995246",
+    "Scorched Earth": "42311011",
+}
 
-servers = [
-    ("The Island", 28012),
-    ("Aberration", 28014),
-    ("Ragnarok", 28010),
-    ("The Center", 28018),
-    ("Valguero", 28020),
-    ("Extinction", 28016),
-    ("Scorched Earth", 28022),
-]
+KST = timezone(timedelta(hours=9))
 
-kst = timezone(timedelta(hours=9))
-now = datetime.now(kst).strftime("%Y-%m-%d %H:%M:%S")
+def check_server(name, server_id):
+    url = (
+        f"https://www.battlemetrics.com/_api/servers/"
+        f"{server_id}/player-count-history"
+    )
 
-lines = [
-    "ARK 공식서버 Nowipe 5X 현황",
-    "조회 시간: " + now,
-    "=" * 40
-]
+    params = {
+        "start": "2026-12-06T00:00:00.000Z",
+        "stop": "2026-12-07T23:59:59.000Z",
+        "resolution": 30,
+    }
 
-total = 0
-
-for name, port in servers:
-    lines.append(f"\n[{name}]")
     try:
-        info = a2s.info((IP, port), timeout=8)
-        players = info.player_count
-        maximum = info.max_players
-        total += players
-        lines.append(f"현재 인원: {players}/{maximum}명")
-        lines.append("상태: 온라인")
-    except Exception:
-        lines.append("상태: 조회 실패")
+        response = requests.get(url, params=params, timeout=20)
 
-lines.append("\n" + "=" * 40)
-lines.append(f"전체 확인 인원: {total}명")
+        if response.status_code != 200:
+            return f"{name}: 조회 실패 (HTTP {response.status_code})"
 
-with open("서버현황.txt", "w", encoding="utf-8") as f:
-    f.write("\n".join(lines))
+        data = response.json().get("data", [])
 
-print("\n".join(lines))
+        if not data:
+            return f"{name}: 기록 없음"
+
+        latest = max(
+            data,
+            key=lambda item: item["attributes"]["timestamp"]
+        )
+
+        attrs = latest["attributes"]
+        timestamp = datetime.fromisoformat(
+            attrs["timestamp"].replace("Z", "+00:00")
+        ).astimezone(KST)
+
+        return (
+            f"{name}: {attrs['value']}명 "
+            f"(최신 기록: {timestamp:%Y-%m-%d %H:%M})"
+        )
+
+    except Exception as error:
+        return f"{name}: 오류 - {error}"
+
+if __name__ == "__main__":
+    print("ARK 서버 기록 조회 테스트")
+    print("=" * 40)
+
+    for name, server_id in SERVERS.items():
+        print(check_server(name, server_id))
