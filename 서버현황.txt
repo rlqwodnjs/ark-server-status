@@ -1,34 +1,34 @@
 ARK 공식서버 Nowipe 5X 현황
-조회 시간: 2026-12-07 00:52:53
+조회 시간: 2026-12-07 01:42:46
 ========================================
 
 [The Island]
-현재 인원: 2/70명
-상태: 온라인
+상태: 조회 실패
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41889612/player-count-history?start=2026-12-05T16%3A42%3A46.561Z&stop=2026-12-06T16%3A42%3A46.561Z&resolution=30
 
 [Aberration]
-현재 인원: 3/70명
-상태: 온라인
+상태: 조회 실패
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42069530/player-count-history?start=2026-12-05T16%3A42%3A46.707Z&stop=2026-12-06T16%3A42%3A46.707Z&resolution=30
 
 [Ragnarok]
-현재 인원: 2/70명
-상태: 온라인
+상태: 조회 실패
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41897104/player-count-history?start=2026-12-05T16%3A42%3A46.770Z&stop=2026-12-06T16%3A42%3A46.770Z&resolution=30
 
 [The Center]
-현재 인원: 0/70명
-상태: 온라인
+상태: 조회 실패
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41970261/player-count-history?start=2026-12-05T16%3A42%3A46.843Z&stop=2026-12-06T16%3A42%3A46.843Z&resolution=30
 
 [Valguero]
-현재 인원: 0/70명
-상태: 온라인
+상태: 조회 실패
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41992951/player-count-history?start=2026-12-05T16%3A42%3A46.903Z&stop=2026-12-06T16%3A42%3A46.903Z&resolution=30
 
 [Extinction]
-현재 인원: 1/70명
-상태: 온라인
+상태: 조회 실패
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41995246/player-count-history?start=2026-12-05T16%3A42%3A46.978Z&stop=2026-12-06T16%3A42%3A46.978Z&resolution=30
 
 [Scorched Earth]
-현재 인원: 0/70명
-상태: 온라인
+상태: 조회 실패
+오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42311011/player-count-history?start=2026-12-05T16%3A42%3A47.078Z&stop=2026-12-06T16%3A42%3A47.078Z&resolution=30
 
 ========================================
-전체 확인 인원: 8명
+전체 기록 인원: 0명
