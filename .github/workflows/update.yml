@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
 
       - name: 필요한 프로그램 설치
-        run: pip install requests
+        run: pip install python-a2s
 
       - name: 서버 인원 조회
         run: python update_server.py
