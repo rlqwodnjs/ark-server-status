@@ -1,0 +1,36 @@
+name: ARK Server Auto Update
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+
+      - name: Python 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 필요한 프로그램 설치
+        run: pip install python-a2s
+
+      - name: 서버 인원 조회
+        run: python update_server.py
+
+      - name: 결과 GitHub에 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 서버현황.txt
+          git diff --cached --quiet || git commit -m "Update ARK server status"
+          git push
