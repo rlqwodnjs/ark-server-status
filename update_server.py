@@ -14,50 +14,77 @@ SERVERS = {
 
 KST = timezone(timedelta(hours=9))
 
-def check_server(name, server_id):
-    url = (
-        f"https://www.battlemetrics.com/_api/servers/"
-        f"{server_id}/player-count-history"
-    )
+def get_server_data(name, server_id):
+    url = f"https://www.battlemetrics.com/_api/servers/{server_id}/player-count-history"
+
+    now = datetime.now(timezone.utc)
+    start = now - timedelta(days=1)
 
     params = {
-        "start": "2026-12-06T00:00:00.000Z",
-        "stop": "2026-12-07T23:59:59.000Z",
+        "start": start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+        "stop": now.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
         "resolution": 30,
     }
 
-    try:
-        response = requests.get(url, params=params, timeout=20)
+    response = requests.get(
+        url,
+        params=params,
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=20
+    )
+    response.raise_for_status()
 
-        if response.status_code != 200:
-            return f"{name}: 조회 실패 (HTTP {response.status_code})"
+    data = response.json().get("data", [])
+    if not data:
+        raise ValueError("기록 없음")
 
-        data = response.json().get("data", [])
+    latest = max(
+        data,
+        key=lambda x: x["attributes"]["timestamp"]
+    )["attributes"]
 
-        if not data:
-            return f"{name}: 기록 없음"
+    timestamp = datetime.fromisoformat(
+        latest["timestamp"].replace("Z", "+00:00")
+    ).astimezone(KST)
 
-        latest = max(
-            data,
-            key=lambda item: item["attributes"]["timestamp"]
-        )
+    return latest["value"], timestamp
 
-        attrs = latest["attributes"]
-        timestamp = datetime.fromisoformat(
-            attrs["timestamp"].replace("Z", "+00:00")
-        ).astimezone(KST)
 
-        return (
-            f"{name}: {attrs['value']}명 "
-            f"(최신 기록: {timestamp:%Y-%m-%d %H:%M})"
-        )
+def main():
+    lines = [
+        "ARK 공식서버 Nowipe 5X 현황",
+        f"조회 시간: {datetime.now(KST):%Y-%m-%d %H:%M:%S}",
+        "========================================",
+        ""
+    ]
 
-    except Exception as error:
-        return f"{name}: 오류 - {error}"
-
-if __name__ == "__main__":
-    print("ARK 서버 기록 조회 테스트")
-    print("=" * 40)
+    total = 0
 
     for name, server_id in SERVERS.items():
-        print(check_server(name, server_id))
+        lines.append(f"[{name}]")
+
+        try:
+            players, timestamp = get_server_data(name, server_id)
+            total += players
+
+            lines.append(f"최근 기록 인원: {players}명")
+            lines.append(f"기록 시각: {timestamp:%Y-%m-%d %H:%M}")
+            lines.append("상태: 조회 성공")
+
+        except Exception as error:
+            lines.append("상태: 조회 실패")
+            lines.append(f"오류: {error}")
+
+        lines.append("")
+
+    lines.extend([
+        "========================================",
+        f"전체 기록 인원: {total}명"
+    ])
+
+    with open("서버현황.txt", "w", encoding="utf-8") as file:
+        file.write("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
