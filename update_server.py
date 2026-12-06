@@ -1,90 +1,51 @@
-
-import requests
+import a2s
 from datetime import datetime, timezone, timedelta
 
+IP = "49.173.212.227"
+
 SERVERS = {
-    "The Island": "41889612",
-    "Aberration": "42069530",
-    "Ragnarok": "41897104",
-    "The Center": "41970261",
-    "Valguero": "41992951",
-    "Extinction": "41995246",
-    "Scorched Earth": "42311011",
+    "Ragnarok": 28010,
+    "The Island": 28012,
+    "Aberration": 28014,
+    "Extinction": 28016,
+    "The Center": 28018,
+    "Valguero": 28020,
+    "Scorched Earth": 28022,
 }
 
 KST = timezone(timedelta(hours=9))
 
-def get_server_data(name, server_id):
-    url = f"https://www.battlemetrics.com/_api/servers/{server_id}/player-count-history"
+lines = [
+    "ARK 공식서버 Nowipe 5X 현황",
+    f"조회 시간: {datetime.now(KST):%Y-%m-%d %H:%M:%S}",
+    "=" * 40,
+]
 
-    now = datetime.now(timezone.utc)
-    start = now - timedelta(days=1)
+total = 0
+success = 0
 
-    params = {
-        "start": start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-        "stop": now.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-        "resolution": 30,
-    }
+for name, port in SERVERS.items():
+    try:
+        info = a2s.info((IP, port), timeout=8)
+        players = info.player_count
+        total += players
+        success += 1
+        lines.append(f"{name}: {players}명")
+    except Exception as error:
+        lines.append(f"{name}: 조회 실패")
+        print(f"{name}: {error}")
 
-    response = requests.get(
-        url,
-        params=params,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=20
-    )
-    response.raise_for_status()
+lines.append("=" * 40)
+lines.append(f"조회 성공: {success}/7")
 
-    data = response.json().get("data", [])
-    if not data:
-        raise ValueError("기록 없음")
+if success == 7:
+    lines.append(f"전체 접속 인원: {total}명")
+else:
+    lines.append(f"확인된 인원: {total}명 (일부 또는 전체 조회 실패)")
 
-    latest = max(
-        data,
-        key=lambda x: x["attributes"]["timestamp"]
-    )["attributes"]
+result = "\n".join(lines)
 
-    timestamp = datetime.fromisoformat(
-        latest["timestamp"].replace("Z", "+00:00")
-    ).astimezone(KST)
+with open("서버현황.txt", "w", encoding="utf-8") as f:
+    f.write(result)
 
-    return latest["value"], timestamp
-
-
-def main():
-    lines = [
-        "ARK 공식서버 Nowipe 5X 현황",
-        f"조회 시간: {datetime.now(KST):%Y-%m-%d %H:%M:%S}",
-        "========================================",
-        ""
-    ]
-
-    total = 0
-
-    for name, server_id in SERVERS.items():
-        lines.append(f"[{name}]")
-
-        try:
-            players, timestamp = get_server_data(name, server_id)
-            total += players
-
-            lines.append(f"최근 기록 인원: {players}명")
-            lines.append(f"기록 시각: {timestamp:%Y-%m-%d %H:%M}")
-            lines.append("상태: 조회 성공")
-
-        except Exception as error:
-            lines.append("상태: 조회 실패")
-            lines.append(f"오류: {error}")
-
-        lines.append("")
-
-    lines.extend([
-        "========================================",
-        f"전체 기록 인원: {total}명"
-    ])
-
-    with open("서버현황.txt", "w", encoding="utf-8") as file:
-        file.write("\n".join(lines))
-
-
-if __name__ == "__main__":
-    main()
+print(result)
