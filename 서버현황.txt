@@ -1,34 +1,13 @@
 ARK 공식서버 Nowipe 5X 현황
-조회 시간: 2026-12-07 02:30:36
+조회 시간: 2026-12-07 02:34:51
 ========================================
-
-[The Island]
-상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41889612/player-count-history?start=2026-12-05T17%3A30%3A36.137Z&stop=2026-12-06T17%3A30%3A36.137Z&resolution=30
-
-[Aberration]
-상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42069530/player-count-history?start=2026-12-05T17%3A30%3A36.214Z&stop=2026-12-06T17%3A30%3A36.214Z&resolution=30
-
-[Ragnarok]
-상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41897104/player-count-history?start=2026-12-05T17%3A30%3A36.283Z&stop=2026-12-06T17%3A30%3A36.283Z&resolution=30
-
-[The Center]
-상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41970261/player-count-history?start=2026-12-05T17%3A30%3A36.347Z&stop=2026-12-06T17%3A30%3A36.347Z&resolution=30
-
-[Valguero]
-상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41992951/player-count-history?start=2026-12-05T17%3A30%3A36.389Z&stop=2026-12-06T17%3A30%3A36.389Z&resolution=30
-
-[Extinction]
-상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/41995246/player-count-history?start=2026-12-05T17%3A30%3A36.426Z&stop=2026-12-06T17%3A30%3A36.426Z&resolution=30
-
-[Scorched Earth]
-상태: 조회 실패
-오류: 403 Client Error: Forbidden for url: https://www.battlemetrics.com/_api/servers/42311011/player-count-history?start=2026-12-05T17%3A30%3A36.474Z&stop=2026-12-06T17%3A30%3A36.474Z&resolution=30
-
+Ragnarok: 1명
+The Island: 2명
+Aberration: 3명
+Extinction: 1명
+The Center: 0명
+Valguero: 0명
+Scorched Earth: 0명
 ========================================
-전체 기록 인원: 0명
+조회 성공: 7/7
+전체 접속 인원: 7명
