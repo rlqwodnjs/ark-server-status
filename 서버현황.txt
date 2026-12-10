@@ -1,8 +1,8 @@
 ARK 공식서버 Nowipe 5X 현황
-조회 시간: 2026-12-10 21:55:03
+조회 시간: 2026-12-10 23:56:38
 ========================================
-Ragnarok: 4명
-The Island: 3명
+Ragnarok: 5명
+The Island: 2명
 Aberration: 5명
 Extinction: 1명
 The Center: 1명
