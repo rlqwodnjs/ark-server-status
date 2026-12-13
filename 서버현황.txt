@@ -1,11 +1,11 @@
 ARK 공식서버 Nowipe 5X 현황
-조회 시간: 2026-12-14 00:43:35
+조회 시간: 2026-12-14 01:51:42
 ========================================
 Ragnarok: 1명
 The Island: 2명
-Aberration: 5명
+Aberration: 6명
 Extinction: 1명
-The Center: 1명
+The Center: 0명
 Valguero: 2명
 Scorched Earth: 0명
 ========================================
